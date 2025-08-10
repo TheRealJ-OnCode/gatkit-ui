@@ -20,10 +20,8 @@ Gatekit-UI is a minimal yet powerful UI guard layer for React applications, desi
 ## 🚀 Installation
 
 ```bash
-npm install gatekit-ui
-# or
-yarn add gatekit-ui
-```
+npm i gatekit-ui-react-demo
+
 
 Make sure you have React installed (`react`, `react-dom`) – they're marked as peer dependencies.
 
@@ -35,7 +33,7 @@ You pass your logged-in user data into the `GatekitProvider`.
 Then, you can use guards like `<Can />` or `<WithRole />` to control what should be shown in the UI.
 
 ```tsx
-import { GatekitProvider } from "gatekit-ui";
+import { GatekitProvider } from "gatekit-ui-react-demo";
 
 const user = {
   username: "murad",
@@ -59,7 +57,7 @@ function App() {
 ### ✅ Permission-based UI: `<Can />`
 
 ```tsx
-import { Can } from "gatekit-ui";
+import { Can } from "gatekit-ui-react-demo";
 
 <Can permission="can-delete">
   <button>Delete</button>
@@ -73,7 +71,7 @@ Only renders the `<button>` if `user.permissions` includes `"can-delete"`.
 ### 👑 Role-based UI: `<WithRole />`
 
 ```tsx
-import { WithRole } from "gatekit-ui";
+import { WithRole } from "gatekit-ui-react-demo";
 
 <WithRole role="admin">
   <AdminPanel />
@@ -87,7 +85,7 @@ Only renders children if `user.roles` includes `"admin"`.
 ### 🔐 Auth Guards: `<IfAuthenticated />`, `<IfNotAuthenticated />`
 
 ```tsx
-import { IfAuthenticated, IfNotAuthenticated } from "gatekit-ui";
+import { IfAuthenticated, IfNotAuthenticated } from "gatekit-ui-react-demo";
 
 <IfAuthenticated>
   <p>Welcome, {user.username}</p>
@@ -105,7 +103,7 @@ import { IfAuthenticated, IfNotAuthenticated } from "gatekit-ui";
 You can access the current user manually with:
 
 ```tsx
-import { useGatekitUser } from "gatekit-ui";
+import { useGatekitUser } from "gatekit-ui-react-demo";
 
 const user = useGatekitUser();
 console.log(user.permissions); // ['can-edit', 'can-delete']

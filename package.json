@@ -2,7 +2,19 @@
     "name": "gatekit-ui",
     "description": "A lightweight UI guard library for React that enables permission-based and role-based rendering using Gatekit-style authentication.",
     "version": "1.0.0",
-    "main": "index.js",
+    "main": "./dist/index.js",
+    "module": "./dist/index.mjs",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.mjs",
+            "require": "./dist/index.js"
+        }
+    },
+    "files": [
+        "dist"
+    ],
     "scripts": {
         "build": "tsup src/index.ts --dts --format esm,cjs",
         "dev": "tsup src/index.ts --watch"
